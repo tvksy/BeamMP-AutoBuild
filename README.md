@@ -1,2 +1,59 @@
-# BeamMP-AutoBuild
-Unofficial script that builds, updates and launches the BeamMP Launcher on Linux.
+# BeamMP AutoBuild
+
+Builds the official [BeamMP Launcher](https://github.com/BeamMP/BeamMP-Launcher) on Linux, keeps it up to date and starts it.
+
+This is an unofficial script, not affiliated with BeamMP.
+
+## What it does
+
+- Builds the launcher from source
+- Checks for a newer version on every start and rebuilds if needed
+- Adds a **BeamMP** shortcut to the application menu and the desktop
+
+## Requirements
+
+- Linux x86_64 (NixOS and musl-based distros are not supported)
+- BeamNG.drive installed through Steam, **native Linux version**, launched at least once
+- Internet connection and a few GB of free disk space
+
+Proton is not supported by this script.
+
+## Dependencies
+
+Ubuntu / Debian / Mint:
+
+```bash
+sudo apt install git cmake build-essential curl zip unzip tar pkg-config perl
+```
+
+Arch:
+
+```bash
+sudo pacman -S --needed git cmake base-devel curl zip unzip tar pkgconf perl
+```
+
+Fedora:
+
+```bash
+sudo dnf install git cmake gcc-c++ make curl zip unzip tar pkgconf-pkg-config perl
+```
+
+## Usage
+
+```bash
+chmod +x beammp-autobuild.sh
+./beammp-autobuild.sh
+```
+
+Do not use `sudo`. The first build takes a long time. Keep the terminal window open while playing.
+
+If you move the script, run it once again from a terminal to fix the shortcut.
+
+## Files
+
+| Path | Content |
+| --- | --- |
+| `~/.local/share/beammp-launcher` | launcher |
+| `~/.cache/beammp-build` | sources and vcpkg |
+
+To use other locations, set `BEAMMP_DIR` and `BEAMMP_SRC`.
