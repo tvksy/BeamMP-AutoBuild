@@ -44,9 +44,18 @@ sudo dnf install git cmake gcc-c++ make curl zip unzip tar pkgconf-pkg-config pe
 chmod +x beammp-autobuild.sh
 ./beammp-autobuild.sh
 ```
+Do not use `sudo`.
 
-Do not use `sudo`. The first build takes a long time. Keep the terminal window open while playing.
+Why is the first run slow?
 
+The first run downloads vcpkg and the sources, then compiles all required libraries and the launcher from source.
+
+Later runs are much faster:
+
+no new version: nothing is built, the launcher starts right after the check
+new version: compiled libraries are cached and only what changed is rebuilt
+
+An update can still take longer if the libraries change too.
 If you move the script, run it once again from a terminal to fix the shortcut.
 
 ## Files
