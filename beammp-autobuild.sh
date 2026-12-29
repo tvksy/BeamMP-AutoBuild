@@ -40,8 +40,15 @@ build() {
 
 # adds a shortcut to the application menu and to the desktop
 shortcuts() {
-  local self apps desk entry file icon="$DIR/beammp-icon.png"
-  self="$(readlink -f "${BASH_SOURCE[0]}")"
+  local self source target apps desk entry file icon="$DIR/beammp-icon.png"
+
+  # install a copy in ~/.local/bin so the downloaded file can be deleted
+  source="$(readlink -f "${BASH_SOURCE[0]}")"
+  target="$HOME/.local/bin/beammp-autobuild"
+  self="$target"
+  if [[ "$source" != "$(readlink -f "$target")" ]]; then
+    mkdir -p "$HOME/.local/bin" && install -m 755 "$source" "$target" || self="$source"
+  fi
   apps="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
   desk="$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")"
 
