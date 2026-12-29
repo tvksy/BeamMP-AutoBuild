@@ -44,7 +44,10 @@ sudo dnf install git cmake gcc-c++ make curl zip unzip tar pkgconf-pkg-config pe
 chmod +x beammp-autobuild.sh
 ./beammp-autobuild.sh
 ```
-Do not use `sudo`.
+
+Do not use `sudo`. Keep the terminal window open while playing.
+
+On the first run the script copies itself to `~/.local/bin/beammp-autobuild`, so you can delete the downloaded file. To update the script, run the newer version once.
 
 ## Why is the first run slow?
 
@@ -52,17 +55,16 @@ The first run downloads vcpkg and the sources, then compiles all required librar
 
 Later runs are much faster:
 
-no new version: nothing is built, the launcher starts right after the check
-new version: compiled libraries are cached and only what changed is rebuilt
+- no new version: nothing is built, the launcher starts right after the check
+- new version: compiled libraries are cached and only what changed is rebuilt
 
 An update can still take longer if the libraries change too.
-If you move the script, run it once again from a terminal to fix the shortcut.
 
 ## Desktop shortcut
 
-On every run the script creates beammp.desktop in the application menu (~/.local/share/applications) and on the desktop. It also downloads the BeamMP logo to use as the icon.
+On every run the script creates `beammp.desktop` in the application menu (`~/.local/share/applications`) and on the desktop. It also downloads the BeamMP logo to use as the icon.
 
-The shortcut opens a terminal and runs the script, so updates are checked when you start it from there too. It remembers the script location and the BEAMMP_DIR / BEAMMP_SRC paths.
+The shortcut opens a terminal and runs the script, so updates are checked when you start it from there too. It runs the installed copy and remembers the `BEAMMP_DIR` / `BEAMMP_SRC` paths.
 
 Some desktops ask you to allow launching on the first click, and some do not show desktop icons at all.
 
