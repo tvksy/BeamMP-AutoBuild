@@ -47,8 +47,6 @@ chmod +x beammp-autobuild.sh
 
 Do not use `sudo`. Keep the terminal window open while playing.
 
-On the first run the script copies itself to `~/.local/bin/beammp-autobuild`, so you can delete the downloaded file. To update the script, run the newer version once.
-
 ## Why is the first run slow?
 
 The first run downloads vcpkg and the sources, then compiles all required libraries and the launcher from source.
@@ -60,19 +58,13 @@ Later runs are much faster:
 
 An update can still take longer if the libraries change too.
 
-## Desktop shortcut
+## Installation and shortcut
 
-On every run the script creates `beammp.desktop` in the application menu (`~/.local/share/applications`) and on the desktop. It also downloads the BeamMP logo to use as the icon.
-
-The shortcut opens a terminal and runs the script, so updates are checked when you start it from there too. It runs the installed copy and remembers the `BEAMMP_DIR` / `BEAMMP_SRC` paths.
+On the first run the script copies itself to `~/.local/bin/beammp-autobuild`, so you can delete the downloaded file. The shortcut opens a terminal and runs that copy. To update, run the newer version once.
 
 Some desktops ask you to allow launching on the first click, and some do not show desktop icons at all.
 
-## Files
-
-| Path | Content |
-| --- | --- |
-| `~/.local/share/beammp-launcher` | launcher |
-| `~/.cache/beammp-build` | sources and vcpkg |
+Launcher: `~/.local/share/beammp-launcher`  
+Build files: `~/.cache/beammp-build`
 
 To use other locations, set `BEAMMP_DIR` and `BEAMMP_SRC`.
