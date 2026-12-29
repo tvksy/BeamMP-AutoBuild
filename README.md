@@ -46,7 +46,7 @@ chmod +x beammp-autobuild.sh
 ```
 Do not use `sudo`.
 
-Why is the first run slow?
+## Why is the first run slow?
 
 The first run downloads vcpkg and the sources, then compiles all required libraries and the launcher from source.
 
