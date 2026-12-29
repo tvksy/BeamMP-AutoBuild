@@ -58,6 +58,14 @@ new version: compiled libraries are cached and only what changed is rebuilt
 An update can still take longer if the libraries change too.
 If you move the script, run it once again from a terminal to fix the shortcut.
 
+## Desktop shortcut
+
+On every run the script creates beammp.desktop in the application menu (~/.local/share/applications) and on the desktop. It also downloads the BeamMP logo to use as the icon.
+
+The shortcut opens a terminal and runs the script, so updates are checked when you start it from there too. It remembers the script location and the BEAMMP_DIR / BEAMMP_SRC paths.
+
+Some desktops ask you to allow launching on the first click, and some do not show desktop icons at all.
+
 ## Files
 
 | Path | Content |
