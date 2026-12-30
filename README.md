@@ -38,6 +38,12 @@ Fedora:
 sudo dnf install git cmake gcc-c++ make curl zip unzip tar pkgconf-pkg-config perl
 ```
 
+Void (glibc):
+
+```bash
+sudo xbps-install -S git cmake base-devel curl zip unzip tar pkg-config perl
+```
+
 ## Usage
 
 ```bash
